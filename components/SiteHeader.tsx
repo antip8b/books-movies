@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { logout } from "@/app/auth/actions";
 import { createClient } from "@/lib/supabase/server";
+import ThemeToggle from "@/components/ThemeToggle";
 
 // Top bar on every page: links, plus "Log in" for visitors or "Log out" for the owner.
 export default function SiteHeader() {
@@ -14,7 +15,8 @@ export default function SiteHeader() {
         <Link href="/films" className="font-semibold">
           Films
         </Link>
-        <div className="ml-auto">
+        <div className="ml-auto flex items-center gap-4">
+          <ThemeToggle />
           <Suspense fallback={null}>
             <AuthButton />
           </Suspense>
